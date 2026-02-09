@@ -336,8 +336,8 @@ export type ToolsConfig = {
     search?: {
       /** Enable web search tool (default: true when API key is present). */
       enabled?: boolean;
-      /** Search provider ("brave" or "perplexity"). */
-      provider?: "brave" | "perplexity";
+      /** Search provider ("brave", "perplexity", or "kagi"). */
+      provider?: "brave" | "perplexity" | "kagi";
       /** Brave Search API key (optional; defaults to BRAVE_API_KEY env var). */
       apiKey?: string;
       /** Default search results count (1-10). */
@@ -354,6 +354,13 @@ export type ToolsConfig = {
         baseUrl?: string;
         /** Model to use (defaults to "perplexity/sonar-pro"). */
         model?: string;
+      };
+      /** Kagi-specific configuration (used when provider="kagi"). */
+      kagi?: {
+        /** API key for Kagi (defaults to KAGI_API_KEY env var). */
+        apiKey?: string;
+        /** Number of results to return (1-10). Default: 10. */
+        limit?: number;
       };
     };
     fetch?: {
